@@ -494,7 +494,9 @@ $('#copy').onclick=async function(){try{await navigator.clipboard.writeText('gow
 
 const motion=matchMedia('(prefers-reduced-motion:reduce)')
 const sheets=[
-['BGSCET Ideathon','1st place','7 October 2026','I competed with Leelajai Krishna N, Pranav L P and Ujwal G K as Team PowerHouse. We took first place at BGSCET’s Ideathon.',13,'View results'],
+['BGSCET Ideathon','1st place','7 October 2026','I competed with Leelajai Krishna N, Pranav L P and Ujwal G K as Team PowerHouse. We took first place at BGSCET’s Ideathon.',13,'View results',0],
+['Anvation 2026','First runner-up','9 October 2026','My team, PowerHouse, won ₹15,000 at the 24-hour national hackathon hosted by K. S. School of Engineering and Management.',14,'View team photo',1],
+['Physical AI Robothon','Second place','National competition','My team took second place in the national Physical AI Robothon.',13,'View award poster',3],
 ['Sai Vidya IT Hackathon','Runner-up','2025','I earned second place in this state-level rapid prototyping competition.',14],
 ['Advaya 2.0','Organizer & lead','Campus hackathon','I helped lead a 24-hour AI and data science hackathon at BGSCET for more than 200 students.',11],
 ['SAP Analytics Cloud','Data analyst','15 Nov 2026 – 16 Nov 2027','SAP Certified – Data Analyst – SAP Analytics Cloud. I applied data visualization skills in CropShift AI to compare the water and climate needs of three crops.',15,'Explore CropShift AI'],
@@ -586,12 +588,12 @@ $('#album').onclick=()=>gallery(1)
 
 
 let selected=-1
-sheets.forEach(([title,sub,date,body,id,link],i)=>{
+sheets.forEach(([title,sub,date,body,id,link,photoIndex],i)=>{
 let a=document.createElement('div')
 a.innerHTML='<button class=honor aria-expanded=false aria-controls="more'+i+'"><span><small>'+sub+'</small>'+title+'</span><span class=cross> <svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> </span></button><div class=more id=more'+i+'><div><strong>'+date+'</strong><p>'+body+'</p>'+(link?'<button class=jump>'+link+'  <svg class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg> </button>':'')+'</div></div>'
 $('#honours').append(a)
 a.firstChild.onclick=()=>selectAward(i,true)
-if(link)a.querySelector('.jump').onclick=()=>i?openProject([0,0,0,2,3,4][i]):gallery(0)
+if(link)a.querySelector('.jump').onclick=()=>photoIndex!=null?gallery(photoIndex):openProject(i-3)
 })
 function showModel(el,id){
 el.dataset.id=id;el.spin=0;el.pitch=0;el.fresh=true
@@ -728,7 +730,7 @@ stops.push({id:i||9,el,name:data[i][0]})
 })
 $('.archivehead sup').textContent=String(grid.children.length).padStart(2,'0')
 stops.push({id:11,el:$('#live'),name:'Live production'},{id:12,el:$('#study'),name:'AI & data science'})
-all('#honours>div').forEach((el,i)=>stops.push({id:[13,14,18,15,17,10][i],el,name:sheets[i][0],award:i}))
+all('#honours>div').forEach((el,i)=>stops.push({id:[13,14,13,14,18,15,17,10][i],el,name:sheets[i][0],award:i}))
 stops.push({id:16,el:$('#contact'),name:'Get in touch'})
 prepareMotion();heroModel.stops=stops.map(s=>s.id)
 heroModel.cursor=null;active=-1;trackLab()
@@ -804,8 +806,8 @@ else go(stops[idx].el)
 }
 $('#prior').onclick=()=>jump(-1)
 $('#after').onclick=()=>{if(active===stops.length-1)$('#home').scrollIntoView();else jump(1)}
-$('#prevAward').onclick=()=>go(all('#honours>div')[(selected+5)%6])
-$('#nextAward').onclick=()=>go(all('#honours>div')[(selected+1)%6])
+$('#prevAward').onclick=()=>go(all('#honours>div')[(selected+sheets.length-1)%sheets.length])
+$('#nextAward').onclick=()=>go(all('#honours>div')[(selected+1)%sheets.length])
 for(let btn of all('.layout button'))btn.onclick=()=>{
 grid.classList.toggle('list',btn.id==='rows')
 all('.layout button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
